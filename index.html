@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  .highlight-correct { background-color: #c8e6c9; } /* xanh nhạt cho đúng */
+.highlight-wrong { background-color: #ffcdd2; }   /* đỏ nhạt cho sai */
+textarea { font-size: 16px; margin-bottom: 10px; }
+button { padding: 5px 10px; font-size: 16px; }
+</style>
+<div class="logo-title">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlQMBEQACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAAGAAIDBAUHAf/EAEkQAAEDAwIDBAYFBgsJAQAAAAECAwQABRESIQYTMSJBUWEHFDJxgaFSkbGywTZCcnTR4RUWIzNiZHOCksLSJSY1Q1Rjk/DxJP/EABkBAAMBAQEAAAAAAAAAAAAAAAADBAIBBf/EADIRAAICAQMCBAQFBAMBAAAAAAABAhEDEiExBEETMlFxIjNhgZGh0eHwFCOxwQVC8VL/2gAMAwEAAhEDEQA/AO40AKgBUAKgBUARlwbhOSfKgBuV4zkJHlvQcKN0utvtLaHLjJ5YcOEAgkqPkkbn6q3CDl5UYnkjDlnqbjAXa13NhSH4qWlO62xqyAMnHnQ4u9L5BTi46lwRw7xAmSo8ZlCuY/EEtGUDGgkDfz3G1DhJJv7HFOLdEFqvUSa3cnlORwxCeUhbrZOAEjJJyB08siiUHGl6hDIpW/Q02ZDLqUKjyAoLQFpwrOpJ6H3VmmuTaknwShax1Tqx4UHbJErSr2TXDo6gBUAKgBUAKgBUAKgBUANWsJ8z3AdTQBEtQwFPLCQSAATjc92a6cMTiO//AMDPsx1MOJRJZcDD7bZcIeGNKNAG+c5+FMx49ab9P8CcuXQ0n3/yCpuJvKoEq/xJj8JmMuPJYjIWrlzUqGStKNxlPTwzT9Gi4we/19CfXralJbcfcv2m13tEa13RlKHZUdDzSY05wpJYWrKMqAOFAAd1ZnODbj2dcepuMJpKS5XqEEaBMVYZES4PsiTJQ4CWkaUN684AG2QPE7mkuUdVxHJPTUuTIj8IJgJC7RKjRJBt/qrjiGvacJGXTv12NNedy82+9i1gUfLttRWHCFxhQblBhymXo01hhkFY5ZQEqwvYDByg9fGu+NFyTa4MrBKKaT2ZRkW262Vu5vanmYzKmIkeQyNS24nMKlqSN9wFJT7k5862pQnXru/uYcJwT+yv6GvwVPXIuFxZYflPwWgnSp9zmpCt/Yc6nI3KSNjS80aSbW43BK5NLg3Y13hS3paEL0+qvJYU6vspKyB2Uq7zk4x40mUGq+o2OSMm67Gklak7KOR49499YGEgORmg6e0AKgBUAKgBUAMWsDAG6j0FAFdyVGjuttSJLTbzvsIWsJK/cD1rqTatGXJJ02AdyvL9wlXGxXeMp0JlKSw9BaUp2KQQW3FJGdu0ntDzGKrjjUUpxfbv3/noSSyOTcJfl2CUxjNskL+MoSzLYcQ5qaX/AM1B2Kcb7+HmRSL0yfh8D9OqK8Tkttpcc53qcNqOh8lTjj6MFwkYyUDc7eJBrHuzXPCofHtaGY7bHOdDTaQlDbR5SEgDAACMbeWaHJt2CjWxL/BsEbmIyo+K0BRPxNFs7pXoe+oQlDeHH/8AEn9lGphpj6DTbog/mmyyfFhZb+6aE2GlDVMSmd2JfMHeiQgEfAjBHxzXfc5T7ESpWhosyUqgrIKUujBbCj0IVjGf0gKK7nNW1PYEJfD7dglRJKYkybBiNpWWmCp1cuVvha0dBjrq8SKpjleRNXTf5ImliWNp1aX5suWK+GcZ18vbsZmLb1BDBZJ0pKkjUkk7rO6R09rOB0rOTEo1GPLNY8mq5z2oMm1AJC2921DPw8anoqTJwQRkdKyaPaAFQAqAGrXpHn3DxoArOPMMFAfebQpw6U61Aaj4Cu06M2k9wE4m4cuC71Lejwm7kxcUaELdwXIruOyoKIyhCTvsarxZY6Um6a/P9yPLilrbSu/y/YI029tlQbY1uXJfJXJeQ6pAUWwACsg9Dj2fzvdk1Pqb9tyjTXHJqR4aEL5zqi9IIxzF/m+SR+aP3ZzWTen1LVcNCJrpwQOa4joiK6cGnrQgbEem9dOWMICgUqAIIwQd6AKfIdhdqECtkdYxPT9Anp7jt7qOeTNNcGa3YIEuaxLQomI06t71QpOkyCd1qB31DHQ9DW/EklX5i/DTdrj0IXeK47N+fZckstwo6eURgqcffJBIQkbkJHXbqfKteC9F1v8A6Dx1rrsE6FBOFA9gj6vOkMemTiuGhUAI0AVHnghC31BRQhJOEpJJA8AO+tJGG+4A3MpvlxkzYUV+5sPsttNLilAdilJOttQWQW9Wd1DcVVFaIpS2/wB/qRyeuTcd/wDX6BRaW5kCzW+2OuJcuCWAHF+0lAHUk9+Og8T8cTzalJyXBTC4xUXya0aO3Fa5beeuVKJyVHvJPeaxybqiUV00ek4oODSc0AIeVcOkEmfEipJlSmGQOvMcCftrSTfCMuUVyzFl8bcORs5ujThHcyC59gxTl0+V/wDUTLqMS7maPSJAkym4lrgTpkh04QlISgH6zn5Vp9LJR1SdC11UW6irNe58RRrdNhW94BU+WtCeS2rUGwTuVHHTw23pccblFyXCGyyqLUe7MLi6/Xu08QQIsfkIt8pxCEr0ArUdQCx1/pDu76bix45wbfKEZsuSM0lwwrlNLad9ZiDK/wDmNDbmj/UO4/D3T/RlL23QPXxli3QV3GzJiQI7+XJk9LOp5KSeiBj2iTjfYHupsJOTqW/ohM0oq47er7kHDN3mqeYgRIamIDbpaKpjhW8SDlYWSeys6goDcEZruWCW7ds5jySbSSpBw0cdgncdPdUpYiWg6RPqwjA6q2rqON0gL4iv8SS07CjzJjKUIDomW5Jc5YBI7YA2Tseh3xVOPG07r7MjyZIvZN/Yk4ZtLMLmXuc2HZQbARMalOOCUggYOlXQ9Bjes5Zt/AuPT0N4oV8T59QjY0w47sqc4htxQ5j61EaU+Az4Dp8++k87Iett2ZEvjjhuKSFXJLivBlCnPmBj505dPlfCEvqca7mPL9KFrayIsKW/4FWlA+0n5U1dFN8tCn1keyNbg3iZfEzcxxURMYMKSlKQ4V6sgnc4FKz4fCaV2NwZvFvbgDOLeMb7Dv8AOgxJgZYYd0pCGk5xgdSQfHyqvD0+NwUmS5c+RZHFM0LvcJT/AKKWZkiU6ZC1p1uleCf5QjqKVCEV1LVbfsblKUumTb3ObclakF7lrKO9egkfXXoJpbIhruSRY78yS1HitqdecVpQhPUmuNqK1Pg6k26XJ0y22Wdw1bFJscJFwvT3YeklxARG6HT2iM9fj1PcK8+WRZZfG6iXRhLHH4FbMm0cHcRIvsW5XFLOUyEuvLXIClnffp+2myz4tDhEVDDlU1KRrekk5ufDX62cf42qX03ln7DOp80PcPCCSR0qUrMyZb4y5SUS2uZGkFXZ1EBLhSQdgeigT8R4muqTXBlwT2fBnyeGp1zexMuIjRYzoVBYhtgFsp2StSlbk47ulbWWMeFu+bMvDKT3e3aglS4lSdbawsoJCiCDuOopA9FgHIzXDRnznCXSlOMpTtnpk/8AopkFtYjJLegEbmyVXdaIr/8ABEyelLbseZEUpGtIICml7A7dxx9tVuCUd96JFJ6mk6b/AJsFMCG1CagWtlSlMQmkqOe/GyM/EKPvSKmk3JuRTFUlH0G8ZL1cK3UZ6xlZrWFf3InM7vHI4c2hTjiG20lS1qCUpHUknAH1167dbs8w22uDuI3fZtEgfplKftIpP9Ti9RngZf8A5OiejWx3KyRZybpH5CnnEKQnmJVsAfok1D1OWOSS0lvS45QT1HOeOPyvu39v/lFXYPlRI8/zpHU/R9+R1uz3Bf3zXndQv7rL+m+Sjzj9h+ZwxIjRW1uvuutJQhPVR1iu9PJRyJsz1CbxtJAA7Mj8IRXIVtWh++OjTJmDdMcfQRnqfE//AAWKMs71S8pJawrTHzf4DD0Wkr4aWpZJUqW4SScknAyTU3VbZCnpfIF5A0napyigD9JR/wBpcNY/6s/faqrpvLP2JOp80Pf9A9zk1KWIZKYEmMtknTqHZV9FXUH4HBrnG4NWqB3ipLs3h5MlCJrrgGgw4rhSHHCdJC8b6UqB6EU3C0p0xWb4oXuTcEwJdstoiP29qFHSAUJ5ut1aj7Sl47Iz4AnGK5nmpytOzuCLjGmqCVk9nH0TikMega4inNQrfOlyElbYSQUhWkqydIGe7qBVeKDdJEWWaVtg1w+0xJuDbC1XIepucxUcyefGbUBlJDmNz2thmnT2V7b/AI/gJhV99gtgrK+e9nZbhA9yez9oJ+NTNFMX3KHFjoVw1c/1dQreFf3EYyv4GcgtjyI9zhPunDbUlpxRxnASsEn5V6U1cWiGLppnXFekXhxJOJEhf6MZf44rzP6XL6Ho/wBXj9TZ4fvsK/xnJFv5vLac5SuYjTvgH7CKVkxyxupDceSORNxOOcb/AJX3b+3/AMor1MHyonm5vnSOp+j78jrd+iv75rz+o+bIv6b5MRcey34XCsx6I6pp3KE60dQCoA/KjBFSyJM5nk4420cRr1jzDrnosP8Auwr9ZX9grzOr+YX9L5AwJ2qcpAL0kn/anDY/rZ+83VfTeWfsRdR5oe/6B+NiajZcOFB0y5UZp9q5wZDSnG3Eh3Qk4JBHce46kH666m000ZaTTiwX4NZ9RfjOXS+obeUhLSLd67zCtZ21LBUe0fop2FUZnqvTH70T4U41ql9rD1KghavA7ipGWIEuIfW3baEQWG33XHmwUOpCkFOQVasg7edWY6T+Jnn5G2tipY4K4st1SrJCgrKAAuI9qSrfppwMVqck15r9zMFvsqNmBkQI/cVNhR+O9KfI9cFHir8mrn+rqrWL5iMZPIzjiEqWtKEJKlqICUpGSonoAPGvSIC6qzXZPtWq4D3xHP2VnxIeprRL0f4HS/RO0/GssxElh1pRmFQDrZQSNCPEVB1bTkqLuktRdoA+MkLe4xuaGxqWp/AH90VXgdYYkmbfLI6pwMlLPCkBtLiXNKVArR7JOo5x4jz768/M7ySZ6GDbEip6SD/uhL3/AD2/vitdN81GOp+WzjNeqeadY9GCscNEf1hf2CvO6pf3C7pn8AYp3FTMpQDekoYuXDXiZR++1VPTeWfsTdSqlD3/AED3O5qVlaHZrhpFYnF0b22XHUD54Un/AFGudjn/AGAOPbp0a9c2Pw8qY2zIy2XYyIzbWFe0gBeFHvBKc1W5Jw81fmSRi1PaN/lR0GSSNOk1IWtmSjToTkDGO+qCMkQoagkd57q4+DSaIoac2+IfBlIP1Ci92d7IpcVjHDNy/V1VvF8xGMvkZySzf8Zt362z99NehPyshj5l7nfAd68c9YcV4G9FBZz2/cD3K43abNjTIjbclzUQor1YwBg4HTarMfURjFJrgjn08pSbTCrhiGuz2KLb5Km1usggqbJ07qJ2yB41Pkeubkh+NaIKLK/F8GRd7DIhRNBeWpBSFqwNlAnet4moTUmZzRcoUjmznBd7bJHJZOO8PCrlngRPFIO+BIUq2Wf1aW1pXzlL2UDscfsqTO1KVopwWlTCxtxOKmaZUmgI9JhBufDWDn/9R+83VPTcT9ibqvND3/QOc4JqVlSY8GuG0V1HN0Z8mXPvIo7Ge5boo0QSxnR8aEDMl0htaknuURj41Qt0iSWzoTSsqz31yQRe5Lbd4IQfaaUpBH6JIHyxWHsxkeCvfYbs+yzIkfTzXmVJRqOBn31uElGabMzi5RaRzeJwffod1hOOQCttElpSltrSoABYJPXNWyz43F7kiw5FJbHWJEyNFGZMhlkf9xwJ+2vNpvgutLkgFzhuH+Slx1+51P7a3okuxnWuxMl3WMpOR4jeuUdsZk9a6csrzHFNN60Hc7VqG7FzdblZl3ngBW39IVt7GYuy6gJThKOgrDGL0LDRyayzaAz0j73Lhsf1o/ebp/TeWfsT9R5o+/6BgX+UtSSsZB6HrSKsfqonbf1AHG9ZcTan3PGlc24uKxjlMpT/AHlEk/IJ+us9jSdstk7Vw2NWgOq3GcDpXGC3MK8qEe5OBWdKwFJ+P7wapxbwJM/wzGxFheSDmuzVGYOyeIrlznmj0eSHU+8dlQ+SfrrEuBkeaLudPWsm+BpcBG2aDmogcc5hIO4rUUYbspSLNapRzJt0RxR7y0nJ+Na1yXDM6IvlA/xHw5Zbda5E9iE4hbQBCWZC0ZyQPMDr4U7HknJ0LyY4JXQJR7wyDhm53qKfN8PoHwymqHB90mTqaXDZcRf7go6G+JWXEdMS4xR89Jx9dZ8OK30ndcuNRqMXLilpLahb4k1pQCkLYUMKHiO1+FZccUr3o0pTXayRfF86IomfY5LJ71JJwPrH41zwU1szXiyXKL0H0hWZeecJDSvNvUB9Rpcumn2Nx6iPcyeML5brxPsSrdJD3JlEr7CklOVN4zkDwNbw45RjLUjObJGTi1/OApfKnZSlJ3zSlsqNN2y9CPJO6jv59KXJWOg6J7e+pTS38/z6ysfo7BPyArEkMjLuW0yFZ3G1co7qLsTtJUvxOKVLkbDgzOJIocYbfxkoOlR78H9/203DKnQnqYXGzPt0SOlkyHJI0pxlHsgE9AVUyc3dUKx441qbM6ZPeZfGhCFrYXqGlWrUMbgHvyPnimxgmhTm4ujUamNv6VBRwtOoHxpTjQxTse46B2Qdz1oUQckJs5rrOIkJwK4asGrjZVuTXZMG83CM66rUpKVZbHuTT4T2pqxE1vaZkzrVeEpy7OgTge6TESD9YH401SheyFtS7sy12l0nD/DrLxPRcWWWz9WSPlTNXpIxX0CayXJXMiW82ufF5bZSlTqNSMJHeqp5xVN2OjLdKjbdfSVEZIV9lLo02RyYcZ9AEmMw6QN9TYOa4pP1O0q3MaZw/aAtt5EJtpaFAhTalJ3G/QHFNjOdci5RiafrzWkZAR51jSzakhkiUFpEds9p7YkHojvP4fGhR3s65dkatucTIBbQsBafZTg4I9/Sk5FpY7H8WxI4p5LwZKdLhIATnNCqrDe9Jvso5bSUD80Yqd7ssSpCfaQ8yttY7KgQaE63Bq1QEIQY0tUKYhx9KV5S0lWNajsD7iKtvVHUtjzEtEtEty7eIoWrU3jKAAGGms8tPfqI780vHKuR2aF8fgZCXTDSAcFtSux/RJ7vcT089qoS1EuqkOVL9XS4+tSglIyQkEn6u+uTqMbZrHGWSahHllNni0iDJfchkONPllDerGTsBq223O9SLLqg51w6PWl0Cj1EMOq7jqv6b3XrxsO/jQ8GX0yIqBNbebaSyhzsKK/ZOrGQPHIrjyuKacd1/s7HoI5JRlCfwNN8b7c7E7Fymym5DTVvYM+K9odaVI0o04zqCtPyxXVlyNNJbr6mJ9J08JRlKb0SVp1v7NfuMtkp66sLffjojpSsoRy3dYXg4JyQNs9Kd0+WcotyVE3X9NjwZFCEm9re1c/iWxFyQUrx76o1ENehWavE6HLQmRAR6o5ITH5hePMWT0UE43HxqHJlkpeXY9jB0mKeN1O51dVt7X6/Yqi8LeuqUiOBCclKitv6+0Vp2yU46ZGK7HqG3xtdHMn/ABsIwb1/GoqTVbU/rfJei3wP3R6IIy+U20VpW4CkrUFadh4ef4VyGVzyaUjOXpPB6dZZy3vj0MVd3nu3JEaXFYbwklXLf1aR/hHU03HPLr0OK/H9jGfpumWB5seRvelaq3379izIkANK1HAxVSR5d7FG0szp09LDG77nUHohI8fKiclBWzuOEpvSgth3lhMJSWngEM/zsSQsoWk95Qrv37qlljbdvv3K1kSVJ7LszT4eR628ZhyUJ2Tk5yf3VjM9K0m+nWp6wiqcsFQBh8SW0yGfWo4PPaHRPVQ/dTsOTS6fBN1GLUtUeTIhTWUw4wVNMUMKKnE4P8pk5BGOp7qdKD1PayeE1pXxVRnTI777kiY5FcbiPKIAcGnYnbb306EopKF7iZxk251SKUKRyl8p9RKdXYePd5K/bTJLYVFruNbtcgQbo0pqO8qRJW60lwnSQcYyRuDtUPhSUZJrl2ey+sxPNhkm0oxSdc7X+pWb4elerTHRHY5jxTpjreUsYT3lfXV137tqXHFLTK1u+xRPrsbyY4qTqN70lz6LivoeMxJtvtt0KQlmVLBDadZVp7OAdR6nqc1rH089Eq2bFZv+Qwzz4tTuMOdqvf0Ni2vNMRWY6ElCGmwhPhsMVaseiKSPIy53lySm+7sfBiojvOvNyZD3NOSlx3UlO56Du60qOJQbdvcfl6p5oRjpSr0VfiZwjXZd9TMfjR3Wm14jBUjHJTndQTp3UR51M4ZXk1Ne30PSWfpI9L4UJNN87cvsrvZDotmnc9lnSx6pHnLlh0OdtQVkhOnHievlWPBkpKL4TsZLrsM8csi87io17d7+w6drTelTiQW0xuXnO+rVnpVccT8XV2o82fUQfSeD31X9qMNKeW5JdfwS6vbvOkDAFNw45RlJy7v8hXU9RDJjxY4cRX5vkTQkF9pBQp0KWEtozuCdhnzp7pKyRJt0jWk2qZBakzoE3WhrKJJZKkgEEZAP52D1x0qeOWEmozQ/wpwTlF8ETDk7iWdGjFDZfSMOSEpwVJGO0ojrj8aa1HBByMrVnkonUYERqDEajsDCG04HifM15Um5O2erCKjFRRZrhoVACxQAE8XWubAdTdbR7DZKnG0pyUH6QHh41ZgyRktEyHqMMovxIGJL4gdurMGO0jU+sjnEjGtz2Rjfw+ZqmGBY25P7exLkzPIox79/ctu25pCZHIlokPRs89sIIHXCsE9cHrWVlbq1s+DksKV091yeRw+y2HYySuPnGlXQHwSru9x+VdlV0+TibrV2L0eWy4rRkocP5ixg/Dx+GaVJNG0zyUEvK0LwpCe7zrUXSszJ3sU3o2AeUfhn8aYpPuYcSpqcZVjtINapMXbRIbsWuyoBZ7z4UeFZrxGX25zbUdLqnNKsZOs4zmkuFuhynpVmFdpgWoerAqQrtajskfHvp0FQmTtnkG0S5sf1qMn1hQJBSn2k/DoB7zk1mWWMXTNwxSlHVE3rdbYkZlt52W0kPbBbzZQuO8k5xnoN+oOMikTyyk6S/dFUMUIq2/2ZiXyTPnrct9mgsc+W4W3nY7ilBW+TpzslJO5IrfhqMVOTOLK5twS3DzhPh9Fht6W3FJemLAL72Op8B5Co8uV5HuW4cUca2N2lDRUAKgBUAeEZGDQAA8W8EvOPfwhw+5ynkq1qjA6QSN8o8D5dKtw9VtonwR5emV6ocmFbr4Xr2xHvUCNEy8fWnUoUgrUfpjOBk4zt51RLFpxvQ7JlOMprUq9QtZEiSyI81Udt1x4coMlP82OpwO4d2aluMXqj6DKnJaZ0t9ivNgONJWEJDwLpbbb06ivbOcdMdKZHInyKlilHj1M1UdyI4EPc+K4RkJJ6+4HIx7qampbx3EtSg6kqEsv6ey+2R/Sb+0g11bnHIqPPvLBQHGSB36CfxrajRiyoICnXUJS9grUBgAAfWc4rbnS3BbukNvcZxmezASEJWoZQ/JWQ3jHUFXToaXjnFxcxssUtegjj2B5F0uLDt0ZXPgcl15t0lDBZO698Z2GNwMbilSz2k62f+Sz+mjVd0aN5lWdhtMMzn4cN1wToUqMhS0vNqAynbBCkkHHljzrGNzu6t8Ozs8cUtF0udiCPLuXFd2mptDaxCkOJLhXslOkAAqP0ts4G9MahginJ7oU4TyzenhnRbBYotnj4b/lH1DtukbnyHgKhy5ZZHuW4cMcS2NalDhUAKgBUAKgBUAKgDJvPD8C7gKks4eAwl1Gyh+0eRpuPNPH5WJy4IZV8QIyOF7pZnnJFsIdCklBUhIzoPXsn8KtXUY8qqex58umzYm3Dc8/jIFyhHlBbeiKqO4Wx2kKP5+DvnYbULprjcd97M/1G9T22r9yvdp8KQiLHhLKkNZK14KU5PgCSRTMWKcblL+fgYz5ISUYw7fzubk96C7HmrSpvEdlLCinByDpwse7Kh8Klgsicfrv+xTPw2pP0VfuQXhEZi2TnnERmYjSMxXUtA69hpwsKySTnbFdxyk5xSu+52eNaJUlXb/0q3S7W2Im6KjKCZCojMtCFrSGyRghKB1z1zWoRm3HVxbQSjFatPNIwOP58Ce0zLhyEPNytWnCV7gY1dpWxwcjCelO6S4XF/wCjHUx1TUkZbMy+XubGkWOI4qYzE9UdebAUl1OCO0Vdkbbb+FdlixQi9Uth0Mk5NbBHw36LFpDbvEMorQkYTEYWcAeBX1+Ax76kl1TqoFPhJ8nSoMKNAjojQ47bDKBhKGxgCpW23bGJJFiuHRUAKgBUAKgBUAKgBUAKgDw0AVpcCJMAEuO29joVpBI+NdjOUeGYlCMtpKzDuHB1oeHNSh5pQ+g4cfPNUQ6vKTT6LF2VAbfLOzFWoIeeUPBRT+Aq7F1EpcpEeTpoQWxguw231tIWpeBnpinSytRsXigroI7NwFarglJkvzCM50pWkD7tQ5eqndbHoYsEVuFsDgXhyCUKTbw+tHsqkrU7p9wUcD4CpZZ8ku5UoJBG20htCUNoShCeiUjAHwpRocKAPaAFQAqAFQAqAP/Z" alt="Logo" class="logo">
+  </div>
+<title>Chủ tịch Hồ Chí Minh</title>
+<style>
+  /* --- CSS chung --- */
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f8f9fa;
+    color: #333;
+  }
+  .logo-title {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 60px; /* điều chỉnh kích thước logo */
+  height: auto;
+  margin-right: 15px;
+}
+
+
+  header {
+    background: #e9ecef;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+  
+    flex-wrap: wrap;
+    border-bottom: 3px solid #ccc;
+  }
+
+  header h1 {
+    font-size: 1.8em;
+    margin: 0;
+    color: #007b5e;
+  }
+
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  nav li {
+    margin: 0 10px;
+    position: relative;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #007b5e;
+    font-weight: bold;
+    padding: 8px 10px;
+    display: block;
+  }
+
+  nav a.active, nav a:hover {
+    color: #005a43;
+    border-bottom: 2px solid #007b5e;
+  }
+
+  /* Dropdown menu */
+  nav li ul {
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: #dfe7e4;
+    padding: 5px 0;
+    border-radius: 5px;
+    min-width: 200px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 100;
+  }
+
+  nav li:hover ul { display: block; }
+
+  nav li ul li { margin: 0; }
+  nav li ul a { padding: 8px 15px; }
+
+  /* Banner */
+  .banner {
+    width: 100%;
+    height: 400px;
+    background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwaFZxvEpsV6YJkO2b7VLrWrHL6DsxbR7gNA&s') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+  }
+  
+  .highlight {
+  background-color: yellow; /* màu nền vàng */
+  font-weight: bold;        /* chữ đậm để nổi bật hơn */
+  padding: 0 2px;           /* thêm khoảng trống xung quanh chữ */
+  border-radius: 2px;       /* bo nhẹ các góc nếu muốn */
+}
+
+  main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 15px;
+  }
+
+  section {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    display: none;
+  }
+   
+  section.active { display: block; }
+
+  h2 { color: #007b5e; border-left: 4px solid #007b5e; padding-left: 10px; margin-top: 0; }
+
+  p, ul, blockquote { text-align: justify; }
+  ul li { margin-bottom: 5px; }
+  blockquote { font-style: italic; margin-left: 20px; color: #555; }
+
+  img {
+    display: block;
+    max-width: 300%;
+    margin: 15px auto;
+    border-radius: 8px;
+
+  }
+  img {
+  width: 100%;   /* ảnh sẽ chiếm 100% chiều rộng khung chứa */
+  max-width: 600px; /* giới hạn tối đa để không quá lớn */
+  height: auto;  /* giữ tỉ lệ ảnh */
+  display: block; /* loại bỏ khoảng trắng dưới ảnh */
+  margin: 20px auto; /* căn giữa ảnh */
+}
+
+
+  footer {
+    text-align: center;
+    background: #e9ecef;
+    padding: 15px;
+    border-top: 3px solid #ccc;
+    color: #555;
+    font-size: 0.9em;
+  }
+
+  button {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    font-size: 1em;
+    background-color: #007b5e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  button:hover { background-color: #005a43; }
+
+  /* Responsive */
+  @media(max-width:768px) {
+    nav ul { flex-direction: column; align-items: center; }
+    nav li { margin: 5px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Chủ tịch Hồ Chí Minh</h1>
+  <nav>
+    <ul>
+      <li><a class="menu-link active" data-target="cuoc-doi">Cuộc đời</a></li>
+      <li><a class="menu-link" data-target="tu-tuong">Tư tưởng</a></li>
+      <li><a class="menu-link" data-target="di-san">Di sản</a></li>
+      <li><a class="menu-link" data-target="hinh-anh">Hình ảnh</a></li>
+      <li><a class="menu-link" data-target="tu-luan-tu-tuong">Tự Luận Tư Tưởng Hồ Chí Minh</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="banner">
+  Hồ Chí Minh – Vị lãnh tụ vĩ đại
+</div>
+
+<main>
+  <section id="cuoc-doi" class="active">
+    <h2>Cuộc đời và sự nghiệp</h2>
+    <p>Hồ Chí Minh sinh ra trong một gia đình nhà nho yêu nước, lớn lên ở một địa phương có truyền thống anh dũng chống giặc ngoại xâm. Sống trong hoàn cảnh đất nước chìm dưới ách đô hộ của thực dân Pháp, thời niên thiếu và thanh niên của mình, Hồ Chí Minh đã chứng kiến nỗi khổ cực của đồng bào và những phong trào đấu tranh chống thực dân, Hồ Chí Minh sớm có chí đuổi thực dân, giành độc lập cho đất nước, đem lại tự do, hạnh phúc cho đồng bào.
+
+Với ý chí và quyết tâm đó, tháng 6/1911, Hồ Chí Minh đã rời Tổ quốc đi sang phương Tây để tìm con đường giải phóng dân tộc.
+
+Từ năm 1912 - 1917, dưới cái tên Nguyễn Tất Thành, Hồ Chí Minh đến nhiều nước ở châu Á, châu Âu, châu Mỹ, châu Phi, sống hoà mình với nhân dân lao động. Qua thực tiễn, Hồ Chí Minh cảm thông sâu sắc cuộc sống khổ cực của nhân dân lao động và các dân tộc thuộc địa cũng như nguyện vọng thiêng liêng của họ. Hồ Chí Minh sớm nhận thức được cuộc đấu tranh giải phóng dân tộc của nhân dân Việt Nam là một bộ phận trong cuộc đấu tranh chung của nhân dân thế giới và tích cực hoạt động nhằm đoàn kết nhân dân các dân tộc trong cuộc đấu tranh giành độc lập, tự do.
+
+Cuối năm 1917, Hồ Chí Minh từ Anh trở lại Pháp, hoạt động trong phong trào Việt kiều và phong trào công nhân Pháp.
+
+Năm 1919, lấy tên là Nguyễn Ái Quốc, thay mặt những người Việt Nam yêu nước tại Pháp, Hồ Chí Minh đã gửi tới Hội nghị Vécxây (Versailles) bản yêu sách đòi quyền tự do cho nhân dân Việt Nam và cũng là quyền tự do cho nhân dân các nước thuộc địa.
+
+Dưới ảnh hưởng của Cách mạng Tháng Mười Nga năm 1917 và Luận cương của Lênin về vấn đề dân tộc và thuộc địa, tháng 12/1920, Nguyễn Ái Quốc tham dự Đại hội lần thứ XVIII Đảng Xã hội Pháp và bỏ phiếu tán thành Đảng gia nhập Quốc tế III (Quốc tế Cộng sản), trở thành một trong những người sáng lập Đảng Cộng sản Pháp. Từ một người yêu nước trở thành một người cộng sản, Hồ Chí Minh khẳng định: “Muốn cứu nước và giải phóng dân tộc, không có con đường nào khác con đường cách mạng vô sản”.
+
+Năm 1921, cùng với một số người yêu nước của các thuộc địa Pháp, Nguyễn Ái  Quốc tham gia sáng lập Hội Liên hiệp các dân tộc thuộc địa. Tháng 4/1922, Hội xuất bản báo “Người cùng khổ” (Le Paria) nhằm đoàn kết, tổ chức và hướng dẫn phong trào đấu tranh giải phóng dân tộc ở các nước thuộc địa. Nhiều bài báo của Nguyễn Ái Quốc đã được đưa vào tác phẩm “Bản án chế độ thực dân Pháp”, xuất bản tại Paris năm 1925. Đây là một công trình nghiên cứu về bản chất của chủ nghĩa thực dân, góp phần thức tỉnh và cổ vũ nhân dân các nước thuộc địa đứng lên tự giải phóng.
+
+Tháng 6/1923, Nguyễn Ái Quốc từ Pháp sang Liên Xô, làm việc tại Quốc tế Cộng sản. Tháng 10/1923, tại Hội nghị Quốc tế Nông dân lần thứ nhất, Nguyễn Ái Quốc được bầu vào Hội đồng Quốc tế Nông dân và là đại biểu duy nhất của nông dân thuộc địa được cử vào Đoàn Chủ tịch của Hội đồng. Tiếp đó tham dự Đại hội Quốc tế Cộng sản lần thứ V, Đại hội Quốc tế Thanh niên lần thứ IV, Đại hội Quốc tế Công hội đỏ. Tại các đại hội, Nguyễn Ái Quốc kiên trì bảo vệ và phát triển sáng tạo tư tưởng của V.I. Lênin về vấn đề dân tộc và thuộc địa, hướng sự quan tâm của Quốc tế Cộng sản tới phong trào giải phóng dân tộc.
+
+Tháng 11/1924, với tư cách là Uỷ viên Ban Phương Đông Quốc tế Cộng sản và Uỷ viên Đoàn Chủ tịch Quốc tế Nông dân, Nguyễn Ái Quốc đến Quảng Châu (Trung Quốc). Tại Quảng Châu, Nguyễn Ái Quốc làm việc trong đoàn cố vấn Bôrôđin của Chính phủ Liên Xô bên cạnh Chính phủ Tôn Dật Tiên.
+
+Năm 1925, Nguyễn Ái Quốc thành lập Hội Việt Nam Cách mạng Thanh niên, trực tiếp mở lớp huấn luyện đào tạo cán bộ cách mạng, ra tuần báo “Thanh niên”, tờ báo cách mạng đầu tiên của Việt Nam nhằm truyền bá chủ nghĩa Mác - Lênin về Việt Nam, chuẩn bị cho việc thành lập Đảng Cộng sản Việt Nam. Các bài giảng của Nguyễn Ái Quốc tại các lớp huấn luyện được tập hợp in thành sách “Đường Kách mệnh” -  một văn kiện lý luận quan trọng đặt cơ sở tư tưởng cho đường lối cách mạng Việt Nam.
+
+Tháng 5/1927, Nguyễn Ái Quốc rời Quảng Châu đi Mátxcơva (Liên Xô), sau đó đi Béclin (Đức), đi Brúcxen (Bỉ), tham dự phiên họp mở rộng của Đại hội đồng Liên đoàn chống chiến tranh đế quốc, sau đó đi Ý và từ đây về châu Á.
+
+Từ tháng 7/1928 đến tháng 11/1929, Nguyễn Ái Quốc hoạt động trong phong trào Việt kiều yêu nước ở Xiêm (Thái Lan), tiếp tục chuẩn bị cho sự ra đời của Đảng Cộng sản Việt Nam.
+
+Tháng 2/1930, Nguyễn Ái Quốc chủ trì Hội nghị thành lập Đảng họp tại Cửu Long, thuộc Hồng Kông (Trung Quốc). Hội nghị đã thông qua Chính cương vắn tắt, Sách lược vắn tắt, Điều lệ vắn tắt của Đảng Cộng sản Việt Nam, đội tiên phong của giai cấp công nhân và toàn thể dân tộc Việt Nam.
+
+Tháng 6/1931, Nguyễn Ái Quốc bị chính quyền Anh bắt giam tại Hồng Kông. Đầu năm 1933, Nguyễn Ái Quốc được trả tự do.
+
+Từ năm 1934 đến năm 1938, Nguyễn Ái Quốc nghiên cứu tại Viện Nghiên cứu các vấn đề dân tộc thuộc địa tại Mátxcơva (Liên Xô). Kiên trì con đường đã xác định cho cách mạng Việt Nam, Người tiếp tục theo dõi, chỉ đạo phong trào cách mạng trong nước.
+
+Tháng 10/1938, Người rời Liên Xô sang Trung Quốc, bắt liên lạc với tổ chức Đảng chuẩn bị về nước.
+
+Ngày 28/1/1941, Nguyễn Ái Quốc về nước sau hơn 30 năm xa Tổ quốc.
+
+Tháng 5/1941, Nguyễn Ái Quốc triệu tập Hội nghị lần thứ VIII Ban Chấp hành Trung ương Đảng, quyết định đường lối cứu nước trong thời kỳ mới, thành lập Việt Nam độc lập đồng minh (Việt Minh), tổ chức xây dựng lực lượng vũ trang giải phóng, xây dựng căn cứ địa cách mạng.
+
+Tháng 8/1942, lấy tên là Hồ Chí Minh, Người đại diện cho Mặt trận Việt Minh và Phân hội Việt Nam thuộc Hiệp hội Quốc tế chống xâm lược sang Trung Quốc tìm sự liên minh quốc tế, cùng phối hợp hành động chống phát xít trên chiến trường Thái Bình Dương. Người bị chính quyền địa phương của Tưởng Giới Thạch bắt giam trong các nhà lao của tỉnh Quảng Tây. Trong thời gian một năm 14 ngày bị tù, Người đã viết tập thơ “Nhật ký trong tù” với 133 bài thơ chữ Hán. Tháng 9/1943, Hồ Chí Minh được trả tự do.
+
+Tháng 9/1944, Hồ Chí Minh trở về căn cứ Cao Bằng. Tháng 12/1944, Hồ Chí Minh chỉ thị thành lập Đội Việt Nam tuyên truyền giải phóng quân, tiền thân của Quân đội nhân dân Việt Nam.
+
+Tháng 5/1945, Hồ Chí Minh rời Cao Bằng về Tân Trào (Tuyên Quang). Tại đây theo đề nghị của Hồ Chí Minh, Hội nghị toàn quốc của Đảng và Đại hội Quốc dân đã họp quyết định Tổng khởi nghĩa. Đại hội Quốc dân đã bầu ra Uỷ ban giải phóng dân tộc Việt Nam (tức Chính phủ lâm thời) do Hồ Chí Minh làm Chủ tịch.
+
+Tháng 8/1945, Hồ Chí Minh cùng Trung ương Đảng lãnh đạo nhân dân khởi nghĩa giành chính quyền thắng lợi. Ngày 2/9/1945, tại Quảng trường Ba Đình (Hà Nội), Hồ Chí Minh đọc “Tuyên ngôn độc lập”, tuyên bố thành lập nước Việt Nam Dân chủ Cộng hoà và trở thành vị Chủ tịch đầu tiên của nước Việt Nam độc lập.
+
+Ngay sau đó, thực dân Pháp gây chiến tranh, âm mưu xâm chiếm Việt Nam một lần nữa. Trước nạn ngoại xâm, Hồ Chí Minh kêu gọi cả nước đứng lên bảo vệ độc lập, tự do của Tổ quốc với tinh thần: “Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ”. Người đã khởi xướng phong trào thi đua yêu nước, cùng Trung ương Đảng lãnh đạo nhân dân Việt Nam tiến hành cuộc kháng chiến toàn dân, toàn diện, trường kỳ, dựa vào sức mình là chính, từng bước giành thắng lợi.
+
+Tháng 2/1951, tại Đại hội Đại hội đại biểu toàn quốc lần thứ II của Đảng, Người được bầu làm Chủ tịch Đảng Lao động Việt Nam. Dưới sự lãnh đạo của Trung ương Đảng và Chủ tịch Hồ Chí Minh, cuộc kháng chiến của nhân dân Việt Nam chống thực dân Pháp xâm lược đã giành thắng lợi to lớn, kết thúc vẻ vang bằng chiến thắng lịch sử Điện Biên Phủ (1954), giải phóng hoàn toàn miền Bắc.
+
+Từ năm 1954, Người cùng Trung ương Đảng Lao động Việt Nam lãnh đạo nhân dân xây dựng chủ nghĩa xã hội ở miền Bắc và đấu tranh giải phóng miền Nam, thống nhất Tổ quốc.
+
+Tháng 9/1960, tại Đại hội đại biểu toàn quốc lần thứ III của Đảng, Người được bầu làm Chủ tịch Ban Chấp hành Trung ương Đảng. Quốc hội khóa II, khóa III đã bầu Người làm Chủ tịch nước Việt Nam Dân chủ Cộng hòa.
+
+Năm 1964, đế quốc Mỹ mở cuộc chiến tranh phá hoại bằng không quân đánh phá miền Bắc Việt Nam. Người động viên toàn thể nhân dân Việt Nam vượt mọi khó khăn gian khổ, quyết tâm đánh thắng giặc Mỹ xâm lược. Người khẳng định: “Chiến tranh có thể kéo dài 5 năm, 10 năm, 20 năm hoặc lâu hơn nữa. Hà Nội, Hải Phòng và một số thành phố, xí nghiệp có thể bị tàn phá, song nhân dân Việt Nam quyết không sợ! Không có gì quí hơn độc lập, tự do! Đến ngày thắng lợi, nhân dân ta sẽ xây dựng lại đất nước ta đàng hoàng hơn, to đẹp hơn!”.
+
+Ngày 2//9/1969, Người mất tại Hà Nội.
+
+Trước khi qua đời, Chủ tịch Hồ Chí Minh để lại cho nhân dân Việt Nam bản Di chúc lịch sử, căn dặn những việc nhân dân Việt Nam phải làm để xây dựng đất nước sau chiến tranh. Người viết: “Điều mong muốn cuối cùng của tôi là: Toàn Đảng, toàn dân ta đoàn kết phấn đấu, xây dựng một nước Việt Nam hoà bình, thống nhất, độc lập, dân chủ và giàu mạnh, và góp phần xứng đáng vào sự nghiệp cách mạng thế giới”.
+
+Thực hiện Di chúc của Người, toàn dân Việt Nam đã đoàn kết một lòng đánh thắng cuộc chiến tranh phá hoại bằng máy bay B52 của đế quốc Mỹ, buộc Chính phủ Mỹ phải ký Hiệp định Paris ngày 27/1/1973, chấm dứt chiến tranh xâm lược, rút hết quân đội Mỹ và chư hầu ra khỏi miền Nam Việt Nam.
+
+Mùa xuân năm 1975, với Chiến dịch Hồ Chí Minh lịch sử, nhân dân Việt Nam đã hoàn thành sự nghiệp giải phóng miền Nam, thống nhất Tổ quốc, thực hiện mong ước thiêng liêng của Chủ tịch Hồ Chí Minh.
+
+Chủ tịch Hồ Chí Minh là người thầy vĩ đại của cách mạng Việt Nam, lãnh tụ kính yêu của giai cấp công nhân và của cả dân tộc Việt Nam, một chiến sĩ xuất sắc, một nhà hoạt động lỗi lạc của phong trào cộng sản quốc tế và phong trào giải phóng dân tộc. Người đã vận dụng và phát triển sáng tạo chủ nghĩa Mác - Lênin vào điều kiện cụ thể của Việt Nam, sáng lập Đảng Cộng sản Việt Nam, sáng lập Mặt trận dân tộc thống nhất Việt Nam, sáng lập lực lượng vũ trang nhân dân Việt Nam và sáng lập nước Việt Nam Dân chủ Cộng hoà (nay là Cộng hoà Xã hội chủ nghĩa Việt Nam). Người luôn luôn gắn cách mạng Việt Nam với cuộc đấu tranh chung của nhân dân thế giới vì hoà bình, độc lập dân tộc, dân chủ và tiến bộ xã hội. Người là tấm gương đạo đức cao cả, cần, kiệm, liêm, chính, chí công vô tư, vô cùng khiêm tốn, giản dị.
+
+Năm 1987, Tổ chức Giáo dục, Khoa học và Văn hoá Liên hợp quốc (UNESCO) đã tôn vinh Hồ Chí Minh là "Anh hùng giải phóng dân tộc, Nhà văn hoá kiệt xuất của Việt Nam".
+
+Ngày nay, trong sự nghiệp đổi mới đất nước, hội nhập với thế giới, tư tưởng Hồ Chí Minh là tài sản tinh thần to lớn của Đảng Cộng sản Việt Nam và dân tộc Việt Nam, mãi mãi soi đường cho sự nghiệp xây dựng và bảo vệ đất nước của nhân dân Việt Nam vì mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh.
+
+</p>
+  <img src="data:image/jpeg;base64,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" alt="Ảnh Bác Hồ">
+  </section>
+
+  <section id="tu-tuong">
+    <h2>Tư tưởng và đạo đức</h2>
+    <ul>
+      <li>Hồ Chí Minh là người sáng lập và lãnh đạo Đảng Cộng sản Việt Nam, người đã đưa ra những tư tưởng cách mạng vĩ đại, góp phần quan trọng vào sự nghiệp giải phóng dân tộc và xây dựng đất nước.</li>
+      <li>Người nhấn mạnh tầm quan trọng của việc kết hợp giữa lý luận và thực tiễn trong công cuộc cách mạng, đồng thời khẳng định vai trò của nhân dân trong việc xây dựng xã hội chủ nghĩa.</li>
+      <li>Hồ Chí Minh luôn coi trọng việc giáo dục đạo đức cách mạng cho cán bộ, đảng viên và nhân dân, nhấn mạnh rằng đạo đức cách mạng phải gắn liền với lợi ích của nhân dân và sự nghiệp cách mạng.</li>
+      <li>Người đề cao tinh thần tự lực, tự cường, khuyến khích mọi người phải nỗ lực phấn đấu không ngừng để xây dựng đất nước giàu mạnh, văn minh.</li>
+      <li>Hồ Chí Minh luôn nhấn mạnh vai trò của sự đoàn kết trong công cuộc cách mạng, khẳng định rằng chỉ có đoàn kết mới có thể vượt qua mọi khó khăn, thử thách.</li>
+      <li>Người cũng đặc biệt quan tâm đến việc xây dựng một đội ngũ cán bộ có phẩm chất đạo đức tốt, có năng lực và tinh thần trách nhiệm cao để phục vụ nhân dân và đất nước.
+</li>
+      <li>Hồ Chí Minh luôn nhấn mạnh vai trò của đạo đức trong xây dựng con người mới xã hội chủ nghĩa. Bác cho rằng: “Đạo đức cách mạng là nền tảng tinh thần của cách mạng, là sức mạnh to lớn của cách mạng”.</li>
+      <li>Hồ Chí Minh đã để lại cho nhân dân ta một kho tàng quý báu về tư tưởng và đạo đức cách mạng, là kim chỉ nam cho hành động của mỗi người Việt Nam trong sự nghiệp xây dựng và bảo vệ Tổ quốc.</li>
+      
+    </ul>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3EkzKvrMkVJ982Eu3Lkg5gLz0JPkgsszevQ&s" alt="Bác Hồ">
+  </section>
+
+  <section id="di-san">
+    <h2>Di sản</h2>
+    <ul>
+      <li>Văn hóa yêu nước, tinh thần dân tộc:
+
+Hồ Chí Minh là biểu tượng sáng ngời của tinh thần yêu nước và khát vọng độc lập dân tộc.
+
+Ngay từ khi còn trẻ, Người đã kết hợp tinh thần dân tộc Việt Nam với tri thức thế giới, học hỏi từ các phong trào cách mạng và các nền văn hóa tiên tiến để phục vụ sự nghiệp giải phóng dân tộc.
+
+Bác Hồ luôn nhấn mạnh: "Không có gì quý hơn độc lập tự do", một câu nói đã trở thành phương châm sống của dân tộc Việt Nam.
+
+Tinh thần này được thể hiện rõ trong lịch sử đấu tranh giành độc lập, từ việc lãnh đạo phong trào cách mạng ở nước ngoài đến kháng chiến chống thực dân Pháp và đế quốc Mỹ.
+
+Ý nghĩa: Văn hóa yêu nước mà Bác Hồ truyền lại trở thành di sản tinh thần cốt lõi, thúc đẩy thế hệ sau duy trì lòng tự hào dân tộc và ý chí xây dựng đất nước.</li>
+       <li>Văn hóa đoàn kết và nhân ái:
+
+Hồ Chí Minh quan niệm rằng đoàn kết là sức mạnh vô địch của dân tộc. Người nhấn mạnh sự cần thiết của đoàn kết dân tộc, đoàn kết quốc tế để vượt qua mọi khó khăn.
+
+Bác còn đặc biệt quan tâm tới sự gắn bó giữa lãnh đạo và nhân dân, cho rằng cán bộ phải hiểu dân, gần gũi dân, làm việc vì lợi ích của nhân dân.
+
+Tinh thần nhân ái, khoan dung được thể hiện trong cách Bác đối xử với mọi người, kể cả những người có quan điểm trái ngược.
+
+Ý nghĩa: Tinh thần đoàn kết và nhân ái đã trở thành một phần nền tảng văn hóa xã hội Việt Nam, ảnh hưởng tới các chính sách xã hội, giáo dục và quan hệ cộng đồng.</li>
+      <li>Phong cách sống giản dị, khiêm tốn:
+
+Hồ Chí Minh sống một cuộc đời giản dị, thanh bạch, không cầu kỳ, không xa hoa, luôn gần gũi với nhân dân.
+
+Người ăn mặc đơn giản, ở nhà sàn modest, sinh hoạt đạm bạc, nhưng luôn làm việc miệt mài, nghiên cứu và sáng tạo không ngừng.
+
+Bác khuyên cán bộ, đảng viên phải sống theo phong cách cần, kiệm, liêm, chính, chí công vô tư.
+
+Ý nghĩa: Phong cách sống giản dị trở thành tiêu chuẩn đạo đức và văn hóa cho cán bộ, công chức, góp phần xây dựng xã hội minh bạch, lành mạnh và chống lại tham nhũng, xa hoa.</li>
+     <li>Văn hóa học tập và trí tuệ:
+
+Hồ Chí Minh là tấm gương của tinh thần tự học, ham hiểu biết. Người đọc sách, nghiên cứu lịch sử, triết học, kinh tế, văn hóa của nhiều quốc gia để vận dụng vào cách mạng Việt Nam.
+
+Người từng nói: “Học, học nữa, học mãi”, nhấn mạnh rằng tri thức là chìa khóa phát triển xã hội và nâng cao đời sống nhân dân.
+
+Ý nghĩa: Di sản này truyền cảm hứng cho văn hóa học tập suốt đời của người Việt, từ giáo dục phổ thông tới nghiên cứu khoa học và sáng tạo trong đời sống.</li>
+     <li>Văn hóa đạo đức và nhân cách:
+
+Hồ Chí Minh xây dựng một chuẩn mực đạo đức mẫu mực, dựa trên sự công bằng, chính trực, yêu thương đồng loại.
+
+Một số giá trị nổi bật:
+
+Cần: làm việc chăm chỉ, tận tụy.
+
+Kiệm: tiết kiệm, chống lãng phí.
+
+Liêm: liêm chính, không tham lam.
+
+Chính: chính trực, minh bạch.
+
+Chí công vô tư: làm việc vì lợi ích chung, không vụ lợi cá nhân.
+
+Những phẩm chất này không chỉ là đạo đức cá nhân, mà còn là văn hóa ứng xử trong cộng đồng, trong chính quyền và xã hội.</li>
+      <li>Di sản văn hóa trong ngôn ngữ, thơ văn và giáo dục:
+
+Hồ Chí Minh là người yêu văn hóa dân tộc, thích thơ ca, văn học, và dùng ngôn ngữ giản dị, gần gũi nhưng giàu hình ảnh để truyền đạt tư tưởng.
+
+Các tác phẩm, câu nói của Bác như: “Dân vận khéo thì việc gì cũng thành công”, “Không có gì quý hơn độc lập tự do”, trở thành giáo trình đạo đức, giáo dục công dân cho nhiều thế hệ.
+
+Bác cũng chú trọng việc truyền dạy đạo đức, giáo dục văn hóa cho trẻ em và thanh niên, coi đây là nền tảng cho sự phát triển bền vững của đất nước.</li>
+      <li>Tinh thần quốc tế và hòa bình:
+
+Hồ Chí Minh luôn đề cao hòa bình, hữu nghị và hợp tác quốc tế.
+
+Người kết nối Việt Nam với các phong trào giải phóng dân tộc trên thế giới, học hỏi từ kinh nghiệm các nước khác để xây dựng đất nước.
+
+Tinh thần quốc tế ấy trở thành di sản tinh thần quý báu, giúp Việt Nam hội nhập và đóng góp vào cộng đồng quốc tế, đồng thời giữ vững bản sắc dân tộc.</li>
+     
+    </ul>
+  </section>
+
+  <section id="hinh-anh">
+    <h2>Hình ảnh tiêu biểu</h2>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAiASb4ZKKc12VUI93dxEHTlpIUnFv_b759POXAUM0oki9yUAa0HwAHcM&s" alt="Bác Hồ đọc Tuyên ngôn">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLjck-o-VggmdNbdxfxY6moJ7QfluzxlQ7n1Xqmo3FA_i_NgFUOFs63G0&s" alt="Bác Hồ với thiếu nhi">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYPnDBMuG5VCl_ozgIeWaYjV9pda-nw5zmfw&s" alt="chân dung Bác Hồ">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpuOloLOJXkYS9Gj-uX8Op0hawm83zHJZXxQ&s" alt="Bác Hồ và các chiến sĩ">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfbqALzCU-Bll1WQ6FTmpdVzaqgqCrpdzFYA&s" alt="Bác Hồ và thiếu nhi">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeRrtBHd2s9PU5C9sLrNEFws8GODA4-HNiXA&s" alt="Bác Hồ trong chiến tranh">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT78Z7Jdwkyqzy6lf2p_yKcYA5IpRpIWZSZ8A&s" alt="Bác Hồ và nông dân">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUJmVqt7FMsrhkZKnyFXKhS7GvJ-UOjQbeqw&s" alt="Bác Hồ và công nhân">
+    <img src="data:image/jpeg;base64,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" alt="Bác Hồ và học sinh">
+  </section>
+
+ <section id="tu-luan-tu-tuong">
+  <h2>Tự Luận Tư Tưởng Hồ Chí Minh</h2>
+  
+  <p>Câu 1: Trình bày nhân tố chủ quan hình thành tư tưởng Hồ Chí Minh.</p>
+  <textarea id="answer1" rows="5" cols="80" placeholder="Nhập câu trả lời của bạn..."></textarea><br>
+  <button onclick="checkAnswer(1)">Kiểm tra Câu 1</button>
+  <p id="result1"></p>
+
+  <p>Câu 2: Trình bày quan điểm: Độc lập dân tộc phải gắn liền với tự do, hạnh phúc của nhân dân.</p>
+  <textarea id="answer2" rows="5" cols="80" placeholder="Nhập câu trả lời của bạn..."></textarea><br>
+  <button onclick="checkAnswer(2)">Kiểm tra Câu 2</button>
+  <p id="result2"></p>
+
+  <p>Câu 3: Trình bày luận điểm: Cách mạng giải phóng dân tộc muốn thắng lợi phải đi theo con đường 
+cách mạng vô sản. </p>
+  <textarea id="answer3" rows="5" cols="80" placeholder="Nhập câu trả lời của bạn..."></textarea><br>
+  <button onclick="checkAnswer(3)">Kiểm tra Câu 3</button>
+  <p id="result3"></p>
+
+  <p>Câu 4:  Trình bày luận điểm: Đảng là đạo đức, là văn minh.</p>
+  <textarea id="answer4" rows="5" cols="80" placeholder="Nhập câu trả lời của bạn..."></textarea><br>
+  <button onclick="checkAnswer(4)">Kiểm tra Câu 4</button>
+  <p id="result4"></p>
+
+  <p>Câu 5: Trình bày quan điểm Hồ Chí Minh về xây dựng con người. </p>
+  <textarea id="answer5" rows="5" cols="80" placeholder="Nhập câu trả lời của bạn..."></textarea><br>
+  <button onclick="checkAnswer(5)">Kiểm tra Câu 5</button>
+  <p id="result5"></p>
+
+  <p>Câu 6:  Phân tích khái niệm Tư tưởng Hồ Chí Minh. Từ đó, chỉ rõ ý nghĩa của việc học tập tư tưởng 
+Hồ Chí Minh đối với sinh viên.</p>
+  <textarea id="answer6" rows="5" cols="80" placeholder="Nhập câu trả lời của bạn..."></textarea><br>
+  <button onclick="checkAnswer(6)">Kiểm tra Câu 6</button>
+  <p id="result6"></p>
+
+  <p>Câu 7: Phân tích quan điểm Hồ Chí Minh về tính tất yếu ra đời của Đảng Cộng sản Việt Nam. Từ đó, 
+cho biết sự vận dụng tư tưởng Hồ Chí Minh về xây dựng Đảng trong giai đoạn hiện nay. </p>
+  <textarea id="answer7" rows="5" cols="80" placeholder="Nhập câu trả lời của bạn..."></textarea><br>
+  <button onclick="checkAnswer(7)">Kiểm tra Câu 7</button>
+  <p id="result7"></p>
+
+  <p>Câu 8: Phân tích quan điểm Hồ Chí Minh về những tiêu cực trong bộ máy Nhà nước. Từ đó, cho biết 
+sự vận dụng tư tưởng Hồ Chí Minh về xây dựng Nhà nước trong giai đoạn hiện nay. </p>
+  <textarea id="answer8" rows="5" cols="80" placeholder="Nhập câu trả lời của bạn..."></textarea><br>
+  <button onclick="checkAnswer(8)">Kiểm tra Câu 8</button>
+  <p id="result8"></p>
+
+  <p>Câu 9:  Phân tích quan điểm Hồ Chí Minh về điều kiện xây dựng khối đại đoàn kết toàn dân tộc. Từ 
+đó, cho biết sự vận dụng của Đảng trong việc xây dựng khối đại đoàn kết toàn dân tộc.</p>
+  <textarea id="answer9" rows="5" cols="80" placeholder="Nhập câu trả lời của bạn..."></textarea><br>
+  <button onclick="checkAnswer(9)">Kiểm tra Câu 9</button>
+  <p id="result9"></p>
+
+  <p>Câu 10: Phân tích nội dung của Cần, Kiệm, Liêm, Chính theo tư tưởng Hồ Chí Minh. Từ đó, cho biết 
+sự vận dụng tư tưởng Hồ Chí Minh về xây dựng đạo đức trong giai đoạn hiện nay </p>
+  <textarea id="answer10" rows="5" cols="80" placeholder="Nhập câu trả lời của bạn..."></textarea><br>
+  <button onclick="checkAnswer(10)">Kiểm tra Câu 10</button>
+  <p id="result10"></p>
+</section>
+
+<script>
+const answers = {
+  1: `Nhân tố chủ quan là nhân tố quyết định sự ra đời tư tưởng Hồ Chí Minh, thể hiện ở các khía cạnh: 
+  Phẩm chất 
+  Hồ Chí Minh là người có lý tưởng cao cả và hoài bão lớn cứu dân, cứu nước. Người có bản lĩnh tư duy độc lập, tự chủ, sáng tạo, giàu tính phê phán, đổi mới và cách mạng; đã vận dụng đúng quy luật chung của xã hội loài người, của cách mạng thế giới vào hoàn cảnh cụ thể của Việt Nam. 
+  Hồ Chí Minh là người có tầm nhìn chiến lược, bao quát thời đại, đã đưa cách mạng Việt Nam vào dòng chảy chung của cách mạng thế giới. Người có năng lực tổng kết thực tiễn, năng lực tiên tri, dự báo tương lai chính xác và kỳ diệu để dẫn dắt toàn Đảng, toàn quân, toàn dân ta đi tới bến bờ thắng lợi vinh quang. 
+  Hồ Chí Minh là người suốt đời tận trung với nước, tận hiếu với dân, suốt đời đấu tranh cho sự nghiệp cách mạng của dân tộc và nhân loại. 
+  Tài năng 
+  Hồ Chí Minh là người có vốn sống và thực tiễn cách mạng phong phú, phi thường. Người hiểu sâu sắc chủ nghĩa đế quốc, chủ nghĩa thực dân, thấu hiểu về phong trào giải phóng dân tộc, về xây dựng chủ nghĩa xã hội, về xây dựng đảng cộng sản,... không chỉ qua nghiên cứu lý luận mà còn qua hoạt động thực tiễn ở nhiều nước. 
+  Hồ Chí Minh là nhà tổ chức vĩ đại của cách mạng Việt Nam. Người đã hiện thực hóa tư tưởng, lý luận cách mạng thành hiện thực; đồng thời tổng kết thực tiễn, bổ sung phát triển lý luận cách mạng.
+  Như vậy, những phẩm chất cá nhân cùng tài năng hoạt động thực tiễn phong phú trên nhiều lĩnh vực 
+khác nhau ở trong nước và trên thế giới là nhân tố chủ quan hình thành nên tư tưởng Hồ Chí Minh.
+   `,
+
+  2: `Theo Hồ Chí Minh, độc lập dân tộc phải gắn liền tự do, hạnh phúc của nhân dân. Điều này thể hiện ở những khía cạnh sau đây: Một là, độc lập dân tộc phải gắn với tự do của nhân dân Hồ Chí Minh đánh giá cao học thuyết Tam dân của Tôn Trung Sơn về độc lập và tự do: dân tộc độc lập, dân quyền tự do và dân sinh hạnh phúc. Bằng lý lẽ đầy thuyết phục, trong khi viện dẫn bản Tuyên ngôn Nhân quyền và Dân quyền của Pháp, Hồ Chí Minh khẳng định dân tộc Việt Nam đương nhiên cũng phải được tự do và bình đẳng về quyền lợi. “Đó là những lẽ phải không ai chối cãi được”.Trong Chánh cương vắn tắt của Đảng, Người cũng đã xác định rõ mục tiêu của cách mạng là “Làm cho nước Nam được hoàn toàn độc lập… dân chúng được tự do”. Tổng khởi nghĩa Tháng Tám năm 1945 thành công, nước nhà được độc lập và một lần nữa Hồ Chí Minh khẳng định độc lập phải gắn với tự do. Người nói: “Nước độc lập mà dân không hưởng hạnh phúc tự do, thì độc lập cũng chẳng có nghĩa lý gì”.
+   Hai là, độc lập dân tộc phải gắn với hạnh phúc của nhân dân 
+   Sau Cách mạng Tháng Tám, mặc dù giành được chính quyền nhưng nhân dân còn đói rét, mù chữ, Hồ Chí Minh yêu cầu Đảng và Nhà nước phải 
+   Làm cho dân có ăn, 
+   Làm cho dân có mặc, 
+   Làm cho dân có chỗ ở, 
+   Làm cho dân có học hành.
+   Có thể thấy trong suốt cuộc đời hoạt động cách mạng của mình, Chủ tịch Hồ Chí Minh luôn coi độc 
+lập dân tộc phải gắn liền với tự do, hạnh phúc của nhân dân. Đúng như Người khẳng định: “Tôi chỉ có một 
+sự ham muốn, ham muốn tột bậc, là làm sao cho nước ta hoàn toàn độc lập, dân ta được hoàn toàn tự do, 
+đồng bào ai cũng có cơm ăn áo mặc, ai cũng được học hành”
+   `,
+   3: `Thất bại của các phong trào yêu nước chống thực dân Pháp ở Việt Nam cuối thế kỷ XIX, đầu thế kỷ XX đã chứng tỏ những con đường giải phóng dân tộc theo tư tưởng phong kiến và tư tưởng tư sản đã không đáp ứng được yêu cầu khách quan là giành độc lập, tự do cho dân tộc. Hồ Chí Minh rất khâm phục tinh thần yêu nước của ông cha, nhưng Người không hoàn toàn tán thành các con đường cứu nước ấy, mà quyết tâm ra đi tìm con đường cứu nước mới. Tìm hiểu cách mạng tư sản Pháp và cách mạng tư sản Mỹ, Người nhận thấy: Cách mệnh Pháp cũng như cách mệnh Mỹ, nghĩa là cách mệnh tư bản, cách mệnh không đến nơi, tiếng là cộng hòa và dân chủ, kỳ thực trong thì nó tước lục công nông, ngoàithì nó áp bức thuộc địa". Bởi lẽ đó, Người không đi theo con đường cách mạng tư sản. Năm 1917, Cách mạng Tháng Mười Nga thắng lợi đã ảnh hưởng tới việc lựa chọn con đường cứu nước, giải phóng dân tộc của Hồ Chí Minh. Đến năm 1920, sau khi đọc bản Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của Lênin, Hồ Chí Minh đã tìm thấy cho Việt Nam con đường cứu nước, giải phóng dân tộc đúng đắn. Người khẳng định: “Muốn cứu nước và giải phóng dân tộc không có con đường nào khác con đường cách mạng vô sản”.  Học thuyết cách mạng vô sản được vận dụng một cách sáng tạo vào điều kiện cách mạng Việt Nam. Đó là giải phóng dân tộc gắn với giải phóng giai cấp, trong đó giải phóng dân tộc là trước hết, trên hết. Đó là độc lập dân tộc gắn liền với chủ nghĩa xã hội. Phương hướng này hoàn toàn phù hợp với xu thế phát triển của thời đại, đồng thời giải quyết triệt để những yêu cầu mà cách mạng Việt Nam đặt ra vào cuối thế kỷ XIX đầu thế kỷ XX.`,
+   4: `Trong bài nói tại Lễ Kỷ niệm 30 năm Ngày thành lập Đảng (năm 1960), Chủ tịch Hồ Chí Minh cho rằng: 
+“Đảng ta là đạo đức, là văn minh”. Quan điểm này vừa là sự ghi nhận những giá trị “đạo đức, văn minh” mà 
+Đảng đạt được trong quá trình lãnh đạo cách mạng, vừa là yêu cầu Người đặt ra đối với Đảng ta trong những giai 
+đoạn tiếp theo. 
+"Đảng là đạo đức" thể hiện ở chỗ: 
+(1) Mục đích hoạt động của Đảng là lãnh đạo đấu tranh giải phóng dân tộc, giải phóng xã hội, giải phóng 
+giai cấp, giải phóng con người.  
+(2) Cương lĩnh, đường lối, chủ trương và mọi hoạt động thực tiễn của Đảng đều phải nhằm mục đích đó.  
+(3) Đội ngũ đảng viên phải luôn luôn thấm nhuần đạo đức cách mạng, ra sức tu dưỡng, rèn luyện, suốt đời 
+trung với Đảng, trung với nước, hiếu với dân. 
+"Đảng là văn minh" thể hiện ở chỗ: 
+(1) Đảng văn minh tiêu biểu cho lương tâm, trí tuệ và danh dự của dân tộc.  
+(2) Đảng văn minh ra đời phù hợp với quy luật phát triển tiến bộ của dân tộc và nhân loại.  
+(3) Đảng văn minh luôn trong sạch, vững mạnh, làm tròn sứ mệnh lãnh đạo đất nước giành độc lập dân tộc 
+và mang lại tự do, ấm no, hạnh phúc cho nhân dân. 
+(4) Đảng văn minh thể hiện trong giai đoạn cầm quyền. Dù Đảng lãnh đạo đất nước nhưng Đảng không 
+đứng trên dân tộc. Mọi hoạt động của Đảng vẫn nằm trong khuôn khổ Hiến pháp và pháp luật. 
+(5) Đảng văn minh thể hiện ở đội ngũ đảng viên, đều là những chiến sĩ tiên phong, gương mẫu trong công 
+tác và cuộc sống. 
+(6) Đảng văn minh có quan hệ quốc tế trong sáng, hoạt động không những vì lợi ích dân tộc mà còn vì hòa 
+bình, độc lập, dân chủ và tiến bộ trên toàn thế giới. 
+Như vậy, xây dựng Đảng để xứng đáng "Đảng đạo đức", "Đảng văn minh" là nội dung đặc sắc của tư tưởng 
+Hồ Chí Minh về Đảng Cộng sản Việt Nam. So với lý luận của Lênin về đảng kiểu mới của giai cấp vô sản, đây 
+cũng là bước phát triển lý luận sáng tạo độc đáo của Người.`,
+
+ 5: `Quan điểm Hồ Chí Minh về xây dựng con người thể hiện ở các khía cạnh sau: 
+ Ý nghĩa của việc xây dựng con người: Xây dựng con người là yêu cầu khách quan, vừa cấp bách, 
+vừa lâu dài của cách mạng. Con người phải được đặt vào vị trí trung tâm của sự phát triển. Hồ Chí Minh 
+mượn ý của Quản Trọng: “Vì lợi ích trăm năm thì phải trồng người”. Trồng người phải được tiến hành bền 
+bỉ, thường xuyên trong suốt cuộc đời mỗi người, đây vừa là trách nhiệm của cá nhân, vừa là trách nhiệm của 
+Đảng, Nhà nước, các đoàn thể chính trị - xã hội. 
+ Điều kiện xây dựng con người: Muốn xây dựng chủ nghĩa xã hội, trước hết cần có những con 
+người xã hội chủ nghĩa. Đó là con người có những phẩm chất cơ bản, tiêu biểu cho con người mới xã hội chủ 
+nghĩa, làm gương, lôi cuốn xã hội. Mỗi bước xây dựng những con người như vậy là một nấc thang xây dựng 
+chủ nghĩa xã hội. 
+Nội dung xây dựng con người: Xây dựng con người toàn diện vừa hồng vừa chuyên ở những khía 
+cạnh sau: Có lòng yêu nước nồng nàn, tinh thần quốc tế trong sáng Có ý thức làm chủ, có tinh thần tập thể XHCN mình vì mọi người, mọi người vì mình. Cần kiệm xây dựng đất nước và sẵn sàng bảo vệ Tổ quốc Có phương pháp làm việc khoa học, phong cách quần chúng, dân chủ, nêu gương. 
+Phương pháp xây dựng con người: Chủ tịch Hồ Chí Minh cho rằng xây dựng con người cần phải 
+thông qua quá trình tự tu dưỡng, tự rèn luyện của mỗi người, kết hợp với xây dựng cơ chế, tính khoa học của 
+bộ máy và tạo dựng nền dân chủ. Phát huy vai trò của các tổ chức đảng, chính quyền, đoàn thể thông qua các 
+phong trào Thi đua yêu nước, Người tốt việc tốt… Đặc biệt là phải chú trọng vai trò của giáo dục và đào tạo: 
+“Hiền dữ phải đâu là tính sẵn/ Phần nhiều do giáo dục mà nên”. `,
+  6: ` Phân tích khái niệm Tư tưởng Hồ Chí Minh Khái niệm: Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề 
+cơ bản của cách mạng Việt Nam, kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác - Lênin vào 
+điều kiện cụ thể của nước ta, kế thừa và phát triển các giá trị truyền thống tốt đẹp của dân tộc, tiếp thu tinh 
+hoa văn hóa nhân loại; là tài sản tinh thần vô cùng to lớn và quý giá của Đảng và dân tộc ta, mãi mãi soi 
+đường cho sự nghiệp cách mạng của nhân dân ta giành thắng lợi. Phân tích: Khái niệm trên đây chỉ rõ nội hàm cơ bản của tư tưởng Hồ Chí Minh, cơ sở hình thành 
+cũng như ý nghĩa của tư tưởng đó. Cụ thể: 
+Một là, khái niệm này đã nêu rõ bản chất khoa học và cách mạng cũng như nội dung cơ bản của tư 
+tưởng Hồ Chí Minh.  
+Hai là, nêu lên cơ sở hình thành tư tưởng Hồ Chí Minh là chủ nghĩa Mác - Lênin, đồng thời tiếp thu 
+các giá trị truyền tốt đẹp của dân tộc và tinh hoa văn hóa nhân loại. 
+Ba là, nêu lên ý nghĩa của tư tưởng Hồ Chí Minh, khẳng định tư tưởng Hồ Chí Minh là tài sản tinh 
+thần vô cùng to lớn và quý giá của Đảng và dân tộc ta, mãi mãi soi đường cho sự nghiệp cách mạng của nhân 
+dân ta. 
+ Ý nghĩa học tập tư tưởng Hồ Chí Minh đối với sinh viên  
+Sinh viên là đội ngũ trí thức trẻ được Chủ tịch Hồ Chí Minh hết sức kỳ vọng. Thật vậy, nước nhà thịnh 
+hay suy, yếu hay mạnh, một phần lớn là do các thanh niên. Qua việc học tập tư tưởng Hồ Chí Minh, sinh 
+viên chúng em được: Nâng cao năng lực tư duy lý luận, có thêm hiểu biết về nền tảng tư tưởng của Đảng, biết vận dụng 
+tư tưởng Hồ Chí Minh để giải quyết các vấn đề đặt ra trong cuộc sống. 
+Giáo dục lòng yêu nước, nuôi dưỡng niềm tự hào về đất nước, con người Việt Nam, về Đảng, về 
+Bác, về chế độ XHCN, trở thành một công dân tốt, sống trách nhiệm với cộng đồng. - Rèn luyện phương pháp, xây dựng phong cách: như phong cách tư duy, phong cách diễn đạt, phong 
+cách ứng xử, phong cách làm việc… của Chủ tịch Hồ Chí Minh.  Đặc biệt, là sinh viên của Mái trường Đại dương, với đặc thù đào tạo sau khi ra trường được đi 
+nhiều nơi, tiếp xúc với nhiều nền văn hóa, nhiều chế độ chính trị khác nhau, bản thân em càng thấy được tầm 
+quan trọng to lớn của việc học tập Tư tưởng Hồ Chí Minh. Em sẽ luôn giữ vững niềm tin, lý tưởng vào sự 
+nghiệp cách mạng; sống đạo đức và trách nhiệm, không để cái xấu làm dao động, lôi kéo, mua chuộc; dù ở 
+cương vị nào cũng sẵn sàng cống hiến tâm huyết và tài năng để xây dựng đất nước ngày càng giàu mạnh, 
+đóng góp thiết thực và hiệu quả vào sự nghiệp cách mạng mà cha ông ta đã để lại. `,
+  7: `Tính tất yếu ra đời của Đảng Cộng sản Việt Nam  
+Từ rất sớm, Hồ Chí Minh đã thấy được sự cần thiết phải có một chính đảng vô sản để lãnh đạo cách mạng 
+Việt Nam tới thành công. Vì thế, sau khi tìm thấy con đường cứu nước, giải phóng dân tộc, Người đã tích cực 
+chuẩn bị về chính trị, tư tưởng, tổ chức cho sự ra đời của Đảng. Người khẳng định: Cách mạng trước hết phải có 
+“đảng cách mệnh, để trong thì vận động và tổ chức dân chúng, ngoài thì liên lạc với dân tộc bị áp bức và vô sản 
+giai cấp mọi nơi”. 
+Lý luận chung trên thế giới cho thấy, sự ra đời của đảng cộng sản là từ sự kết hợp giữa chủ nghĩa xã hội 
+khoa học với phong trào công nhân. Còn đối với Việt Nam, Hồ Chí Minh cho rằng: Sự ra đời của Đảng Cộng sản 
+Việt Nam là kết quả của sự kết hợp giữa chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu 
+nước. Như vậy về mặt lý luận, so với học thuyết Mác - Lênin thì Chủ tịch Hồ Chí Minh đã sáng tạo thêm yếu tố 
+thứ ba, đó là phong trào yêu nước. Đây là một sáng tạo rất lớn của Người về sự ra đời của Đảng Cộng sản Việt 
+Nam. 
+Đảng Cộng sản Việt Nam ra đời năm 1930, tồn tại và phát triển chính là từ nhu cầu tất yếu của xã hội Việt 
+Nam. Đảng đã được toàn dân tộc trao cho sứ mệnh lãnh đạo đất nước trong sự nghiệp giải phóng dân tộc và đi lên 
+chủ nghĩa xã hội. Thực tiễn cho thấy Đảng đã lãnh đạo cách mạng Việt Nam đạt được nhiều thành tựu to lớn, 
+vĩ đại trong: cách mạng giải phóng dân tộc, chiến tranh bảo vệ Tổ quốc và công cuộc đổi mới đất nước. 
+Vận dụng tư tưởng Hồ Chí Minh về xây dựng Đảng 
+Thứ nhất, phải đề ra đường lối, chủ trương đúng đắn: Đường lối, chủ trương này phải dựa trên nền 
+tảng lý luận Mác - Lênin và tư tưởng Hồ Chí Minh; phải phù hợp với từng giai đoạn, từng thời kỳ. Ví dụ:  
+Thời kỳ trước Cách mạng tháng Tám: Đảng giương cao ngọn cờ giải phóng dân tộc lên trên hết, trước 
+hết.  
+Thời kỳ trước năm 1975: Đảng thực hiện đồng thời hai nhiệm vụ chiến lược là xây dựng chủ nghĩa xã 
+hội ở miền Bắc và kháng chiến chống Mỹ cứu nước ở miền Nam, thống nhất đất nước. 
+Thời kỳ từ năm 1986: Đảng chủ trương đổi mới toàn diện, đưa đất nước ngày càng phát triển. 
+Thứ hai, phải tổ chức thực hiện thật tốt đường lối, chủ trương của Đảng: Đường lối chủ trương 
+đúng đắn phải được hiện thực hóa trong cuộc sống, mang lại lợi ích cho đất nước và nhân dân.  
+Thứ ba, phải chú trọng hơn nữa công tác chỉnh đốn Đảng: Đảng phải thường xuyên xây dựng và 
+chỉnh đốn để ngày càng vững mạnh, xứng đáng vừa là người lãnh đạo - vừa là người đày tớ thật trung thành 
+của nhân dân.  
+Thứ tư, đối với sinh viên: Sinh viên là đảng viên cần tiếp tục thực hiện thật tốt đường lối, quan điểm, 
+chủ trương, điều lệ Đảng, gương mẫu trong cuộc sống và học tập. Sinh viên chưa là đảng viên cần tiếp tục 
+tu dưỡng rèn luyện, có lý tưởng phấn đấu đứng trong hàng ngũ của Đảng, bảo vệ Đảng, góp phần thực hiện 
+thắng lợi các mục tiêu của đất nước. `,
+  8: ` Quan điểm Hồ Chí Minh về những tiêu cực trong bộ máy Nhà nước 
+Trong quá trình lãnh đạo xây dựng Nhà nước, Chủ tịch Hồ Chí Minh thường nhắc nhở mọi người phải đề 
+phòng và khắc phục những tiêu cực sau đây: 
+Thứ nhất, đặc quyền, đặc lợi: Đó là thói đặc quyền đặc lợi, cậy mình là người trong cơ quan chính 
+quyền để cửa quyền, hách dịch với dân, đồng thời vơ vét tiền của, lợi dụng chức vụ để làm lợi cho cá nhân 
+mình. Theo Hồ Chí Minh, muốn xây dựng Nhà nước trong sạch, vững mạnh cần phải tẩy trừ những tiêu cực 
+đó. 
+Thứ hai, tham ô, lãng phí, quan liêu: Chủ tịch Hồ Chí Minh coi tham ô, lãng phí, quan liêu là “giặc nội 
+xâm”, “giặc ở trong lòng”, thứ giặc nguy hiểm hơn giặc ngoại xâm. Lãng phí là lãng phí sức lao động, lãng phí 
+thời giờ, lãng phí tiền của của nhân dân. Bệnh quan liêu là chỉ biết khai hội, viết chỉ thị, xem báo cáo trên giấy, 
+chứ không kiểm tra đến nơi đến chốn. 
+Thứ ba, “tư túng”, “chia rẽ”, “kiêu ngạo”: Hồ Chí Minh kịch liệt lên án tệ kéo bè, béo cánh, tệ nạn bà 
+con bạn hữu không tài năng gì cũng kéo vào chức này chức nọ. Người có tài có đức, nhưng không vừa lòng 
+thì bị đẩy ra ngoài. Trong chính quyền, là hiện tượng gây mất đoàn kết, cậy thế, kiêu ngạo, làm mất uy tín 
+của Chính phủ đối với nhân dân. 
+Vận dụng tư tưởng Hồ Chí Minh về xây dựng Nhà nước  
+Một là, phải xây dựng Nhà nước thật sự trong sạch, vững mạnh - Nhà nước trong sạch vững mạnh thể hiện ở hệ thống pháp luật nghiêm minh, công bằng và nhân văn, 
+luôn tôn trọng và bảo đảm quyền con người, quyền và nghĩa vụ của công dân. Cần đẩy mạnh việc hoàn thiện 
+hệ thống pháp luật gắn với tổ chức thi hành pháp luật đầy đủ, công bằng và triệt để. - Chú trọng xây dựng đội ngũ cán bộ, công chức đủ đức và tài; Tích cực đấu tranh phòng chống tham 
+nhũng, lãng phí, quan liêu, hách dịch, cửa quyền; Có cơ chế để thu hút, đãi ngộ, trọng dụng nhân tài. 
+Hai là, đổi mới, tăng cường sự lãnh đạo của Đảng đối với Nhà nước - Tiếp tục nâng cao hiệu quả thực hiện và đổi mới phương thức lãnh đạo của Đảng đối với Nhà nước. 
+Đảng lãnh đạo bằng chủ trương, đường lối; Nhà nước thể chế hóa thành hiến pháp và pháp luật; thực hiện 
+đúng nguyên tắc: Đảng lãnh đạo, Nhà nước quản lý, nhân dân làm chủ. Đây là một trong những yếu tố quyết 
+định sự thành công của việc xây dựng Nhà nước ta hiện nay theo tư tưởng Hồ Chí Minh. `,
+  9: `Điều kiện để xây dựng khối đại đoàn kết toàn dân tộc 
+Một là, phải lấy lợi ích chung làm điểm quy tụ, đồng thời tôn trọng các lợi ích khác biệt chính đáng. 
+Chỉ có xử lý tốt mối quan hệ lợi ích, trong đó tìm ra lợi ích chung, điểm tương đồng thì mới đoàn kết được 
+mọi lực lượng. Hồ Chí Minh đưa ra hình ảnh 5 ngón tay có ngón dài ngón ngắn, nhưng đều thuộc một bàn 
+tay đã nói lên cái nhìn sâu sắc của Người khi xây dựng khối đại đoàn kết toàn dân tộc. 
+Hai là, phải kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết của dân tộc. Truyền thống này 
+được hình thành, củng cố và phát triển trong suốt quá trình dựng nước và giữ nước hàng ngàn năm của dân 
+tộc, trở thành giá trị bền vững, thấm sâu vào tư tưởng, tình cảm, tâm hồn của mỗi con người Việt Nam, được 
+lưu truyền qua các thế hệ. 
+Ba là, phải có lòng khoan dung, độ lượng với con người. Theo Hồ Chí Minh, trong mỗi cá nhân cũng 
+như mỗi cộng đồng đều có những ưu điểm, khuyết điểm, mặt tốt, mặt xấu… Nhưng vì lợi ích của cách mạng, 
+cần phải có lòng khoan dung độ lượng, trân trọng phần thiện dù nhỏ nhất ở mỗi con người, có vậy mới có 
+thể tập hợp, quy tụ rộng rãi mọi lực lượng. 
+Bốn là, phải có niềm tin vào nhân dân. Với Hồ Chí Minh, yêu dân, tin dân, dựa vào dân, sống, đấu 
+tranh vì hạnh phúc của nhân dân là nguyên tắc tối cao. Nguyên tắc này vừa là sự tiếp nối truyền thống dân 
+tộc "nước lấy dân làm gốc", "chở thuyền và làm lật thuyền cũng là dân", đồng thời là sự quán triệt sâu sắc 
+nguyên lý mácxít "cách mạng là sự nghiệp của quần chúng". 
+ Sự vận dụng của Đảng trong việc xây dựng khối đại đoàn kết toàn dân tộc 
+Đảng đã vận dụng sáng tạo tư tưởng Hồ Chí Minh, phát huy cao nhất sức mạnh đại đoàn kết toàn dân 
+tộc để đưa lại nhiều thắng lợi to lớn cho cách mạng Việt Nam. Ví dụ: (SV phân tích) 
+Trong kháng chiến chống Pháp: ....... 
+Trong kháng chiến chống Mỹ: ....... 
+Trong công cuộc đổi mới: .......`,
+  10: `Nội dung của Cần, Kiệm, Liêm, Chính 
+Cần, kiệm, liêm, chính là nội dung cốt lõi của đạo đức cách mạng. Theo Hồ Chí Minh: 
+Cần tức là lao động cần cù, siêng năng, lao động có kế hoạch, sáng tạo, lao động với năng suất và hiệu 
+quả cao. 
+Kiệm là tiết kiệm, không xa xỉ, không hoang phí, không bừa bãi. Tiết kiệm sức lao động, tiết kiệm thì 
+giờ, tiền của của đất nước, của nhân dân, không phô trương hình thức, không liên hoan chè chén lu bù. CẦN 
+và KIỆM phải đi đôi với nhau, như hai chân của con người. 
+Liêm là trong sạch, không tham lam. Không tham địa vị, không tham tiền tài, không tham sung sướng, 
+không ham người tâng bốc mình. Vì vậy luôn là người quang minh chính đại, không bao giờ hủ hóa.  
+Chính nghĩa là không tà, nghĩa là thẳng thắn, đứng đắn. Đối với mình: chớ tự kiêu, tự đại. Đối với 
+người: chớ nịnh hót người trên, xem khinh người dưới. Đối với việc: phải để việc công, việc nước lên trước 
+việc tư, việc nhà. 
+Hồ Chí Minh quan niệm: Một dân tộc biết cần, biết kiệm, biết liêm là một dân tộc giàu về vật chất, 
+mạnh về tinh thần, là một dân tộc văn minh tiến bộ. Người coi cần, kiệm, liêm, chính là bốn đức tính cơ bản 
+của con người, giống như bốn mùa của trời, bốn phương của đất vậy. 
+ Vận dụng tư tưởng Hồ Chí Minh về xây dựng đạo đức  - Đối với mỗi người nói chung: Cần phải học tập và làm theo đạo đức Hồ Chí Minh ở nhiều phương 
+diện: 
+ Trung với nước, hiếu với dân, suốt đời đấu tranh cho sự nghiệp cách mạng. 
+ Tu dưỡng, rèn luyện theo tấm gương cần, kiệm, liêm, chính, chí công vô tư; đức khiêm tốn, giản dị, 
+trung thực. 
+ Có đức tin tuyệt đối vào sức mạnh của con người, hết lòng, hết sức phục vụ nhân dân. 
+ Có ý chí và nghị lực tinh thần to lớn, quyết tâm vượt qua mọi thử thách, khó khăn để đạt được mục 
+đích cuộc sống. - Đối với sinh viên khi còn ngồi trên ghế nhà trường, việc học tập đạo đức Hồ Chí Minh càng cần 
+được thể hiện cụ thể trong cuộc sống, trong học tập và rèn luyện (Liên hệ cụ thể tới bản thân sinh viên). Mỗi 
+sinh viên cần phải có khát vọng, hoài bão, trau dồi đạo đức cách mạng, tích cực tu dưỡng phấn đấu để trở 
+thành người công dân ưu tú, sẵn sàng cống hiến cho đất nước mạnh giàu, phồn vinh, hạnh phúc, sánh vai với 
+các cường quốc năm châu như Bác Hồ hằng mong đợi.`
+};
+
+function checkAnswer(questionNumber) {
+  const userInput = document.getElementById(`answer${questionNumber}`).value.trim();
+  const correctAnswer = answers[questionNumber];
+
+  // Tách từ, bỏ các ký tự không cần thiết
+  const correctWords = correctAnswer.split(/\s+/);
+  const userWords = userInput.split(/\s+/);
+
+  let resultHTML = "";
+
+  for (let i = 0; i < correctWords.length; i++) {
+    if (userWords[i] === correctWords[i]) {
+      resultHTML += `<span class="highlight-correct">${correctWords[i]}</span> `;
+    } else {
+      resultHTML += `<span class="highlight-wrong">${correctWords[i]}</span> `;
+    }
+  }
+
+  document.getElementById(`result${questionNumber}`).innerHTML = resultHTML.trim();
+}
+document.getElementById("answer1").addEventListener("focus", function() {
+  document.getElementById("result1").innerHTML = "";
+});
+
+document.getElementById("answer2").addEventListener("focus", function() {
+  document.getElementById("result2").innerHTML = "";
+});
+document.getElementById("answer3").addEventListener("focus", function() {
+  document.getElementById("result3").innerHTML = "";
+});
+document.getElementById("answer4").addEventListener("focus", function() {
+  document.getElementById("result4").innerHTML = "";
+});
+document.getElementById("answer5").addEventListener("focus", function() {
+  document.getElementById("result5").innerHTML = "";
+});
+document.getElementById("answer6").addEventListener("focus", function() {
+  document.getElementById("result6").innerHTML = "";
+});
+document.getElementById("answer7").addEventListener("focus", function() {
+  document.getElementById("result7").innerHTML = "";
+});
+document.getElementById("answer8").addEventListener("focus", function() {
+  document.getElementById("result8").innerHTML = "";
+});
+document.getElementById("answer9").addEventListener("focus", function() {
+  document.getElementById("result9").innerHTML = "";
+});
+document.getElementById("answer10").addEventListener("focus", function() {
+  document.getElementById("result10").innerHTML = "";
+});
+</script>
+
+  <button onclick="scrollTopSmooth()">Lên đầu trang</button>
+</main>
+
+<footer>
+  <p>©Web Chủ tịch Hồ Chí Minh</p>
+</footer>
+
+<script>
+  // JS đa nhiệm
+  const links = document.querySelectorAll(".menu-link");
+  const sections = document.querySelectorAll("main section");
+
+  links.forEach(link => {
+    link.addEventListener("click", () => {
+      links.forEach(l => l.classList.remove("active"));
+      sections.forEach(s => s.classList.remove("active"));
+      link.classList.add("active");
+      const target = document.getElementById(link.dataset.target);
+      target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  function scrollTopSmooth() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
